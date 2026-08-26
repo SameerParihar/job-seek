@@ -30,19 +30,19 @@ export default function ImageTabs(){
             </div>
           </div>
           {activeTab==="organize" && (<div className="relative mx-auto flex max-w-5xl justify-center overflow-hidden rounded-lg border border-gray-200 shadow-xl">
-            <Image className="mx-auto" src="/hero-img/placeholder.webp" 
+            <Image className="mx-auto" src="/hero-img/organize-applications.png" 
               alt="Organize Applications"
               width={600}
               height={400}/>
           </div >)}
           {activeTab==="hired" && (<div className="relative mx-auto flex max-w-5xl justify-center overflow-hidden rounded-lg border border-gray-200 shadow-xl">
-            <Image className="mx-auto" src="/hero-img/placeholder.webp" 
+            <Image className="mx-auto" src="/hero-img/get-selected.png" 
               alt="Get Hired"
               width={600}
               height={400}/>
           </div>)}
           {activeTab==="boards" && (<div className="relative mx-auto flex max-w-5xl justify-center overflow-hidden rounded-lg border border-gray-200 shadow-xl">
-            <Image className="mx-auto" src="/hero-img/placeholder.webp" 
+            <Image className="mx-auto" src="/hero-img/add-job.png" 
               alt="Manage Boards"
               width={600}
               height={400}/>

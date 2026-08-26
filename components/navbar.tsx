@@ -4,6 +4,7 @@ import { Briefcase } from "lucide-react";
 import Link from "next/link";
 import { Button } from "./ui/button";
 import { getSession, signOut } from "@/lib/auth/auth";
+import { usePathname } from "next/navigation";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -17,6 +18,7 @@ import SignOutBtn from "./sign-out-btn";
 
 export default function Navbar() {
   const { data: session } = useSession();
+  const pathname = usePathname();
   return (
     <nav className="border-b border-gray-200 bg-white">
       <div className="container mx-auto flex h-16 items-center px-4 justify-between">
@@ -25,19 +27,23 @@ export default function Navbar() {
           className="flex items-center gap-2 text-xl font-semibold text-primary"
         >
           <Briefcase />
-          Job Tracker
+          JobSeek
         </Link>
         <div className="flex items-center gap-4">
           {session?.user ? (
             <>
               <Link href="/dashboard">
                 <Button
-                  variant="ghost"
-                  className="text-gray-700 hover:text-black"
+                    variant="ghost"
+                    className={
+                        pathname === "/dashboard"
+                            ? "text-gray-500 bg-gray-100 hover:bg-gray-100 hover:text-gray-500"
+                            : "text-gray-700  hover:text-gray-500"
+                    }
                 >
-                  Dashboard
+                    Dashboard
                 </Button>
-              </Link>
+            </Link>
               <DropdownMenu>
                 <DropdownMenuTrigger
                 render={
